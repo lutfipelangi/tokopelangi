@@ -1,11 +1,587 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+// Data kategori kapsul di bagian bawah kartu tengah
+const kategoriPills = [
+  { ikon: '⊞', nama: 'Kategori' },
+  { ikon: '✦', nama: 'Minimalis' },
+  { ikon: '🌸', nama: 'Floral' },
+  { ikon: '✉', nama: 'Lipat' },
+  { ikon: '❖', nama: 'Elegan' },
+  { ikon: '◇', nama: 'Hard Cover' },
+  { ikon: '✧', nama: 'Premium' },
+];
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// Data tab feed paling bawah
+const feedTabs = [
+  'Untuk Kamu', 'Terlaris', 'Terbaru', 'Minimalis',
+  'Floral', 'Elegan', 'Premium'
+];
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kios Blangko | Kios Pelangi</title>
+</head>
+<body>
+
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="top-bar">
+    <div class="container flex-between">
+      <div class="top-left">
+        <span>📱 Temukan pilihan blangko undangan di Kios Blangko &rsaquo;</span>
+      </div>
+      <nav class="top-links">
+        <a href="#">Tentang Tokopedia</a>
+        <a href="#">Hubungi Kami</a>
+        <a href="#">Promo</a>
+        <a href="#">Bantuan</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2. MAIN HEADER / NAVBAR -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-row">
+        <a href="/" class="logo">Kios Blangko</a>
+        <button class="btn-kategori">Kategori</button>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="Cari di Tokopedia" />
+        </div>
+
+        <button class="btn-cart" aria-label="Keranjang">🛒</button>
+        <div class="divider"></div>
+        <button class="btn-outline">Masuk</button>
+        <button class="btn-solid">Daftar</button>
+      </div>
+
+      <div class="location-row">
+        <span>📍 Belanja di <strong>Kios Blangko</strong> &#9662;</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3. HERO BANNER PROMO -->
+    <section class="hero-banner">
+      <div class="hero-content">
+        <p class="hero-subtitle">KOLEKSI BLANGKO UNDANGAN</p>
+        <h1 class="hero-title">Temukan model undangan pilihan</h1>
+      </div>
+
+      <!-- Placeholder ilustrasi kanan -->
+      <div class="hero-visual">
+        <div class="mock-illustration">🗓️ 👛 💵</div>
+      </div>
+
+      <div class="banner-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <a href="#" class="btn-promo-all">Jelajahi Koleksi</a>
+    </section>
+
+    <!-- 4. KARTU KATEGORI POPULER & TOP UP -->
+    <section class="middle-card">
+      <div class="two-columns">
+        <!-- Kolom Kiri -->
+        <div>
+          <h2 class="section-title">Kategori Blangko</h2>
+          <div class="green-promo-card">
+            <div>
+              <h3>Yuk, belanja di Tokopedia</h3>
+              <p>Beragam model untuk momen istimewa.</p>
+              <button class="btn-cek">Cek Sekarang</button>
+            </div>
+            <div class="mascot-box">🛍️📦</div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan -->
+        <div>
+          <div class="title-row">
+            <h2 class="section-title">Bantuan Belanja</h2>
+            <a href="#" class="link-green">Lihat Panduan</a>
+          </div>
+
+          <div class="topup-widget">
+            <div class="widget-tabs" id="topupTabs">
+              <button class="tab-btn active" data-label="Kode / Nama Produk" data-placeholder="Masukkan kode atau nama produk">Pilih Model</button>
+              <button class="tab-btn" data-label="Kode / Nama Produk" data-placeholder="Masukkan kode atau nama produk">Cek Detail</button>
+              <button class="tab-btn" data-label="No. Meter / ID Pelanggan" data-placeholder="Contoh: 1122334455">Konsultasi</button>
+              <button class="tab-btn" data-label="Nomor Pesanan" data-placeholder="Masukkan kode atau nama produk">Pesanan</button>
+              <button class="tab-more">&#8942;</button>
+            </div>
+
+            <form class="widget-form" onsubmit="event.preventDefault()">
+              <div class="form-group">
+                <label id="inputLabel">Kode / Nama Produk</label>
+                <input type="text" id="inputField" placeholder="Masukkan kode atau nama produk" />
+              </div>
+              <div class="form-group">
+                <label>Informasi</label>
+                <select disabled>
+                  <option>Pilih Informasi</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-beli" disabled>Lihat</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baris Pill Kategori Bawah -->
+      <div class="pill-strip">
+        {kategoriPills.map((item) => (
+          <a href="#" class="pill-item">
+            <span>{item.ikon}</span>
+            <span>{item.nama}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. TAB FEED KATEGORI -->
+    <section class="feed-tabs">
+      {feedTabs.map((tab, index) => (
+        <button class={`feed-tab ${index === 0 ? 'active' : ''}`}>
+          {tab}
+        </button>
+      ))}
+    </section>
+
+
+    <!-- 6. KATALOG PRODUK: kartu contoh untuk mengecek bentuk dan jarak -->
+    <section class="product-section" id="katalog">
+      <div class="product-heading">
+        <div><p class="product-kicker">KOLEKSI KIOS BLANGKO</p><h2>Blangko Undangan Pilihan</h2><p class="product-subtitle">Tampilan contoh katalog. Foto, kode, dan harga akan diganti dengan data produk asli.</p></div>
+        <a href="#katalog">Lihat semua produk &rsaquo;</a>
+      </div>
+      <div class="product-grid">
+        {['BLK-001','BLK-002','BLK-003','BLK-004','BLK-005','BLK-006'].map((kode, index) => (
+          <article class="product-card">
+            <div class={`product-photo photo-${index + 1}`}><span class="sample-invitation"><small>THE WEDDING OF</small><b>A &amp; B</b><i>Save the Date</i></span><span class="product-label">{index === 0 ? 'TERLARIS' : index === 1 ? 'PILIHAN' : 'KOLEKSI'}</span></div>
+            <div class="product-info"><small>{kode}</small><h3>Nama Produk Blangko Undangan {index + 1}</h3><strong>Harga menyusul</strong><p>Detail ukuran dan bahan tersedia</p><button type="button">Lihat Detail</button></div>
+          </article>
+        ))}
+      </div>
+      <p class="sample-note">Kartu di atas hanya contoh visual, bukan data produk atau harga sebenarnya.</p>
+    </section>
+  </main>
+
+</body>
+</html>
+
+<style>
+  :root {
+    --green: #1769aa;
+    --border: #e5e7e9;
+    --text-dark: #212121;
+    --text-muted: #6d7588;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--text-dark);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* 1. Top Bar */
+  .top-bar {
+    background: #f0f3f7;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 7px 0;
+  }
+  .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .top-links {
+    display: flex;
+    gap: 20px;
+  }
+  .top-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  /* 2. Header */
+  .main-header {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0 8px;
+    position: sticky;
+    top: 0;
+    background: #fff;
+    z-index: 10;
+  }
+  .header-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logo {
+    color: var(--green);
+    font-size: 26px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .btn-kategori {
+    background: none;
+    border: none;
+    font-size: 14px;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 6px 8px;
+  }
+  .search-box {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    border: 1px solid #bfc9d9;
+    border-radius: 8px;
+    padding: 7px 12px;
+    gap: 8px;
+  }
+  .search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+  }
+  .btn-cart {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+  }
+  .btn-outline {
+    border: 1px solid var(--green);
+    background: #fff;
+    color: var(--green);
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-solid {
+    border: 1px solid var(--green);
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .location-row {
+    display: flex;
+    justify-content: flex-end;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 6px;
+  }
+
+  /* 3. Hero Banner */
+  .hero-banner {
+    position: relative;
+    margin-top: 20px;
+    border-radius: 12px;
+    height: 260px;
+    padding: 40px 56px;
+    background: linear-gradient(105deg, #e6f1fb 0%, #d5e8f7 55%, #f4eee4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+  .hero-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .hero-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #111;
+  }
+  .mock-illustration {
+    font-size: 72px;
+  }
+  .banner-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 20px;
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.6);
+  }
+  .dot.active {
+    background: #fff;
+    width: 16px;
+    border-radius: 4px;
+  }
+  .btn-promo-all {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  /* 4. Middle Card */
+  .middle-card {
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  }
+  .two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .link-green {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .green-promo-card {
+    background: linear-gradient(135deg, #1769aa, #4b94c8);
+    border-radius: 10px;
+    padding: 22px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 152px;
+  }
+  .green-promo-card h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .green-promo-card p {
+    font-size: 12px;
+    opacity: 0.95;
+    margin-bottom: 14px;
+  }
+  .btn-cek {
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mascot-box {
+    font-size: 48px;
+  }
+
+  /* Top Up Widget */
+  .topup-widget {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    height: 152px;
+    display: flex;
+    flex-direction: column;
+  }
+  .widget-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 11px 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+  }
+  .tab-btn.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+  }
+  .tab-more {
+    background: none;
+    border: none;
+    padding: 0 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .widget-form {
+    padding: 14px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+  .form-group input,
+  .form-group select {
+    padding: 8px 10px;
+    border: 1px solid #bfc9d9;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .btn-beli {
+    padding: 9px 22px;
+    border-radius: 8px;
+    border: none;
+    background: #e5e7e9;
+    color: #9fa6b0;
+    font-weight: 700;
+    cursor: not-allowed;
+  }
+
+  /* Pill Strip */
+  .pill-strip {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    overflow-x: auto;
+  }
+  .pill-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  /* 5. Feed Tabs */
+  .feed-tabs {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .feed-tab {
+    background: none;
+    border: none;
+    padding: 12px 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  .feed-tab.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+  }
+  .badge-mall {
+    background: #6c2bd9;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+
+  /* Katalog produk */
+  .product-section { margin-top: 28px; }
+  .product-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:16px; }
+  .product-kicker { margin:0 0 5px; color:var(--green); font-size:10px; font-weight:800; letter-spacing:1px; }
+  .product-heading h2 { margin:0; font-size:22px; }
+  .product-subtitle { margin:6px 0 0; color:var(--text-muted); font-size:12px; }
+  .product-heading > a { color:var(--green); font-size:12px; font-weight:700; white-space:nowrap; }
+  .product-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; }
+  .product-card { min-width:0; overflow:hidden; border:1px solid var(--border); border-radius:9px; background:#fff; transition:box-shadow .2s,transform .2s; }
+  .product-card:hover { transform:translateY(-2px); box-shadow:0 5px 18px rgba(0,0,0,.09); }
+  .product-photo { height:170px; position:relative; display:grid; place-items:center; background:#e8f0f8; overflow:hidden; }
+  .photo-2 { background:#f6e8ec; } .photo-3 { background:#f2ecdf; } .photo-4 { background:#e5eee7; } .photo-5 { background:#ece8f5; } .photo-6 { background:#f3e8dc; }
+  .sample-invitation { width:105px; height:135px; display:flex; flex-direction:column; align-items:center; justify-content:center; border:6px solid white; background:#fffdf7; color:#8b745c; box-shadow:0 5px 15px #0002; transform:rotate(-4deg); }
+  .sample-invitation small { font-size:6px; letter-spacing:1px; } .sample-invitation b { margin:9px 0; font:normal 27px Georgia,serif; } .sample-invitation i { font:italic 8px Georgia,serif; }
+  .product-label { position:absolute; top:8px; left:8px; padding:4px 6px; border-radius:4px; background:#e84d69; color:white; font-size:8px; font-weight:700; }
+  .product-info { padding:10px; } .product-info > small { color:var(--green); font-size:9px; font-weight:700; }
+  .product-info h3 { min-height:34px; margin:5px 0; font-size:11px; font-weight:500; line-height:1.4; }
+  .product-info strong { font-size:13px; } .product-info p { margin:7px 0; color:var(--text-muted); font-size:9px; }
+  .product-info button { width:100%; padding:7px; border:1px solid var(--green); border-radius:6px; background:#fff; color:var(--green); font-size:10px; font-weight:700; cursor:pointer; }
+  .product-info button:hover { background:var(--green); color:#fff; } .sample-note { color:#8993a0; font-size:10px; }
+  @media (max-width:1000px) { .product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  @media (max-width:600px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; } .product-photo { height:145px; } .product-heading h2 { font-size:18px; } .product-heading { align-items:start; flex-direction:column; } }
+
+</style>
+
+<script>
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const inputLabel = document.getElementById('inputLabel');
+  const inputField = document.getElementById('inputField') as HTMLInputElement;
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      tabButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const labelBaru = btn.getAttribute('data-label');
+      const placeholderBaru = btn.getAttribute('data-placeholder');
+      if (inputLabel && labelBaru) inputLabel.textContent = labelBaru;
+      if (inputField && placeholderBaru) inputField.placeholder = placeholderBaru;
+    });
+  });
+</script>
