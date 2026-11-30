@@ -1,12 +1,42 @@
+
+
+
+
+
+
+#  TokoPelangi
+
+Starter template website modern dan ringan berbasis **Astro** yang siap dikembangkan untuk katalog produk, etalase toko, landing page usaha, maupun proyek web kustom.
+
+##  Fitur Utama
+-  **Performa Cepat:** Dibangun di atas Astro untuk hasil halaman yang ringan dan responsif.
+-  **Struktur Modular:** Terorganisir rapi dengan pemisahan `src/pages`, `src/components`, `src/layouts`, dan `public`.
+-  **Mudah Dikustomisasi:** Siap dipadukan dengan gaya CSS/SCSS, library styling, atau integrasi komponen sesuai kebutuhan proyek.
+-  **Siap Deploy:** Cocok di-host di Cloudflare Pages, GitHub Pages, Vercel, maupun Netlify.
+
+##  Struktur Folder
+```text
+tokopelangi/
+├── public/          # Aset statis (gambar, ikon, favicon)
+├── src/
+│   ├── components/  # Komponen UI yang dapat digunakan kembali
+│   ├── layouts/     # Layout utama halaman
+│   └── pages/       # Halaman rute website (contoh: index.astro)
+├── astro.config.mjs # Konfigurasi Astro
+├── package.json     # Daftar dependensi dan skrip NPM
+└── tsconfig.json    # Konfigurasi TypeScript
+
+
+
 # Astro Starter Kit: Basics
 
 ```sh
 npm create astro@latest -- --template basics
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+>  **Seasoned astronaut?** Delete this file. Have fun!
 
-## 🚀 Project Structure
+##  Project Structure
 
 Inside of your Astro project, you'll see the following folders and files:
 
@@ -28,7 +58,7 @@ Inside of your Astro project, you'll see the following folders and files:
 
 To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
 
-## 🧞 Commands
+##  Commands
 
 All commands are run from the root of the project, from a terminal:
 
@@ -41,6 +71,6 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+##  Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
